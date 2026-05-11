@@ -1,0 +1,146 @@
+/*
+Program 4-3
+Filename: GeometryCalc.cpp
+Date 5/10/2026
+Programmer: Thomas Pressey
+Step 1.Give the user a menu of probable geometry calculations
+Step 2: Get the user's choice
+Step 3: Establish the given numbers & formulas for each choice
+Step 4: Display the answer depending on the chosen shape
+
+*/
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+int main()
+{
+    const float PI = 3.14159;
+    int user_choice;
+
+    cout << "\nGeometry Calculator\n"
+        << "   1. Calculate the Area of a Cricle\n"
+        << "   2. Calculate the Area of a Rectangle\n"
+        << "   3. Calculate the Area of a Triangle\n"
+        << "   4. Quit\n"
+        << "\nEnter your choice (1-4): ";
+    cin >> user_choice;
+    cout << endl;
+
+    switch (user_choice)
+    {
+        float area;
+
+    case 1:
+        int radius;
+
+        cout << "What is the radius: ";
+        cin >> radius;
+
+        if (radius < 0)
+        {
+            cout << "We're sorry. \nThe radius must be "
+                << "a positive number.\n"
+                << "Rerun the program and try again.\n"
+                << endl;
+        }
+        else
+        {
+            area = PI * pow(radius, 2);
+
+            cout << "The area of the circle is  "
+                << area << endl;
+        }
+        break;
+
+    case 2:
+        float width, length;
+
+        cout << "What is the length? " << endl;
+        cin >> length;
+
+        if (length > 0)
+        {
+            cout << "What is the width? " << endl;
+            cin >> width;
+
+            if (width > 0) {
+                area = length * width;
+                cout << "The area of rectangle is "
+                    << area
+                    << endl;
+            }
+            else {
+                cout << "\nWe're sorry. \nWidth must be greater than 0."
+                    << endl;
+                cout << "Rerun the program and try again." << endl;
+            }
+
+        }
+        else
+        {
+            cout << "\nWe're sorry. \nLength must be greater that 0." << endl;
+            cout << "Rerun the program and try again." << endl;
+        }
+        break;
+
+    case 3:
+        float height,
+            base;
+
+        cout << "What is base base? ";
+        cin >> base;
+
+        if (base > 0)
+        {
+            cout << "What is the height? ";
+            cin >> height;
+
+            if (height > 0)
+            {
+                area = (base * height) * .5;
+                cout << "Area of triangle is "
+                    << area
+                    << endl;
+            }
+            else
+            {
+                cout << "\nWe're sorry. \nHeight must "
+                    << " be greater than 0.\n"
+                    << "Rerun the program and "
+                    << "try again."
+                    << endl;
+            }
+
+        }
+        else
+        {
+            cout << "\nWe're sorry. \nBase length must"
+                << " be greater than 0.\n"
+                << "Rerun the program and try again." << endl;
+        }
+        break;
+
+
+    case 4:
+        cout << "Goodbye!!." << endl;
+        break;
+
+    default:
+		cout << "We're sorry, your choice must be between 1 & 4" << endl
+			<< "Rerun the program and try again."
+            << endl;
+        break;
+    }
+    cout << endl;
+    return 0;
+}
